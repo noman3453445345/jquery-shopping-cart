@@ -6,21 +6,117 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>jQuery Shopping Cart</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav class="navbar navbar-default">
+    <nav class="navbar navbar-default navbar-fixed-top">
         <div class="container">
             <div class="navbar-header">
                 <a class="navbar-brand" href="#">My Shop</a>
             </div>
+            <ul class="nav navbar-nav navbar-right">
+                <li>
+                    <a href="#" id="cart-toggle">
+                        <i class="fa fa-shopping-cart"></i> Cart
+                        <span class="badge" id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
         </div>
     </nav>
 
-    <div class="container">
-        <h1>Welcome to My Shop</h1>
-        <p>Products coming soon!</p>
+    <div class="container main-content">
+        <div class="row">
+            <!-- Products -->
+            <div class="col-md-8">
+                <h2>Products</h2>
+                <div class="row" id="product-list">
+                    <div class="col-sm-6 col-md-4">
+                        <div class="product-card">
+                            <img src="http://placehold.it/300x200" alt="Wireless Headphones">
+                            <h4>Wireless Headphones</h4>
+                            <p class="price">$49.99</p>
+                            <button class="btn btn-primary btn-add-cart" data-id="1" data-name="Wireless Headphones" data-price="49.99">
+                                <i class="fa fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <div class="product-card">
+                            <img src="http://placehold.it/300x200" alt="USB Keyboard">
+                            <h4>USB Keyboard</h4>
+                            <p class="price">$29.99</p>
+                            <button class="btn btn-primary btn-add-cart" data-id="2" data-name="USB Keyboard" data-price="29.99">
+                                <i class="fa fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <div class="product-card">
+                            <img src="http://placehold.it/300x200" alt="Laptop Stand">
+                            <h4>Laptop Stand</h4>
+                            <p class="price">$34.95</p>
+                            <button class="btn btn-primary btn-add-cart" data-id="3" data-name="Laptop Stand" data-price="34.95">
+                                <i class="fa fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <div class="product-card">
+                            <img src="http://placehold.it/300x200" alt="Wireless Mouse">
+                            <h4>Wireless Mouse</h4>
+                            <p class="price">$19.99</p>
+                            <button class="btn btn-primary btn-add-cart" data-id="4" data-name="Wireless Mouse" data-price="19.99">
+                                <i class="fa fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <div class="product-card">
+                            <img src="http://placehold.it/300x200" alt="Monitor Cable">
+                            <h4>HDMI Monitor Cable</h4>
+                            <p class="price">$12.99</p>
+                            <button class="btn btn-primary btn-add-cart" data-id="5" data-name="HDMI Monitor Cable" data-price="12.99">
+                                <i class="fa fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4">
+                        <div class="product-card">
+                            <img src="http://placehold.it/300x200" alt="USB Hub">
+                            <h4>USB 3.0 Hub</h4>
+                            <p class="price">$24.95</p>
+                            <button class="btn btn-primary btn-add-cart" data-id="6" data-name="USB 3.0 Hub" data-price="24.95">
+                                <i class="fa fa-cart-plus"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Sidebar -->
+            <div class="col-md-4">
+                <div class="cart-sidebar">
+                    <h3><i class="fa fa-shopping-cart"></i> Your Cart</h3>
+                    <div id="cart-items">
+                        <p class="empty-cart-msg">Your cart is empty.</p>
+                    </div>
+                    <div class="cart-footer" style="display:none;">
+                        <hr>
+                        <h4>Total: $<span id="cart-total">0.00</span></h4>
+                        <button class="btn btn-success btn-block" id="btn-checkout">Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="text-muted text-center">&copy; 2016 My Shop. All rights reserved.</p>
+        </div>
+    </footer>
 
     <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
