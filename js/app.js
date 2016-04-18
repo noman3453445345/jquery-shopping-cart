@@ -6,9 +6,10 @@ $(document).ready(function() {
 
     // Add to cart click handler
     $('.btn-add-cart').on('click', function() {
-        var id = $(this).data('id');
-        var name = $(this).data('name');
-        var price = parseFloat($(this).data('price'));
+        var $btn = $(this);
+        var id = $btn.data('id');
+        var name = $btn.data('name');
+        var price = parseFloat($btn.data('price'));
 
         // check if item already in cart
         var found = false;
@@ -28,6 +29,13 @@ $(document).ready(function() {
                 qty: 1
             });
         }
+
+        // little feedback animation
+        $btn.text('Added!').removeClass('btn-primary').addClass('btn-success');
+        setTimeout(function() {
+            $btn.html('<i class="fa fa-cart-plus"></i> Add to Cart')
+                .removeClass('btn-success').addClass('btn-primary');
+        }, 800);
 
         renderCart();
     });
@@ -54,12 +62,22 @@ $(document).ready(function() {
             itemCount += item.qty;
 
             var itemHtml = '<div class="cart-item" data-id="' + item.id + '">' +
-                '<p><strong>' + item.name + '</strong></p>' +
-                '<p>$' + item.price.toFixed(2) + ' x ' + item.qty + '</p>' +
-                '<p>Subtotal: $' + subtotal.toFixed(2) + '</p>' +
-                '<button class="btn btn-xs btn-danger btn-remove-item" data-id="' + item.id + '">' +
-                '<i class="fa fa-trash"></i> Remove</button>' +
-                '<hr>' +
+                '<div class="cart-item-header">' +
+                '<strong>' + item.name + '</strong>' +
+                '<button class="btn btn-xs btn-danger btn-remove-item pull-right" data-id="' + item.id + '">' +
+                '<i class="fa fa-times"></i></button>' +
+                '</div>' +
+                '<div class="cart-item-details">' +
+                '<span class="item-price">$' + item.price.toFixed(2) + '</span>' +
+                '<div class="qty-controls">' +
+                '<button class="btn btn-xs btn-default btn-qty-minus" data-id="' + item.id + '">-</button>' +
+                '<span class="qty-display">' + item.qty + '</span>' +
+                '<button class="btn btn-xs btn-default btn-qty-plus" data-id="' + item.id + '">+</button>' +
+                '</div>' +
+                '</div>' +
+                '<div class="cart-item-subtotal">' +
+                'Subtotal: $' + subtotal.toFixed(2) +
+                '</div>' +
                 '</div>';
 
             $cartItems.append(itemHtml);
@@ -70,17 +88,52 @@ $(document).ready(function() {
         $('.cart-footer').show();
     }
 
+    // helper function to find item index by id
+    function findItemIndex(id) {
+        for (var i = 0; i < cart.length; i++) {
+            if (cart[i].id === id) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // Increase quantity
+    $('#cart-items').on('click', '.btn-qty-plus', function() {
+        var id = $(this).data('id');
+        var index = findItemIndex(id);
+        if (index !== -1) {
+            cart[index].qty += 1;
+            renderCart();
+        }
+    });
+
+    // Decrease quantity
+    $('#cart-items').on('click', '.btn-qty-minus', function() {
+        var id = $(this).data('id');
+        var index = findItemIndex(id);
+        if (index !== -1) {
+            cart[index].qty -= 1;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            renderCart();
+        }
+    });
+
     // Remove item from cart
     $('#cart-items').on('click', '.btn-remove-item', function() {
         var id = $(this).data('id');
-
-        for (var i = 0; i < cart.length; i++) {
-            if (cart[i].id === id) {
-                cart.splice(i, 1);
-                break;
-            }
+        var index = findItemIndex(id);
+        if (index !== -1) {
+            cart.splice(index, 1);
         }
+        renderCart();
+    });
 
+    // Clear cart
+    $('#cart-items').on('click', '#btn-clear-cart', function() {
+        cart = [];
         renderCart();
     });
 
