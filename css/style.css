@@ -3,71 +3,135 @@
 body {
     padding-top: 70px;
     background-color: #f5f5f5;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 .main-content {
     padding-bottom: 40px;
 }
 
+/* Navbar customization */
+.navbar-default {
+    background-color: #fff;
+    border-bottom: 2px solid #337ab7;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 22px;
+    color: #337ab7 !important;
+}
+
+#cart-toggle {
+    position: relative;
+}
+
+#cart-count {
+    background-color: #d9534f;
+    position: absolute;
+    top: 8px;
+    right: -2px;
+    font-size: 10px;
+    min-width: 18px;
+}
+
 /* Product Cards */
 .product-card {
     background: #fff;
     border: 1px solid #ddd;
+    border-radius: 4px;
     padding: 15px;
     margin-bottom: 20px;
     text-align: center;
+    -webkit-transition: box-shadow 0.2s ease, -webkit-transform 0.2s ease;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    -webkit-transform: translateY(-2px);
+    transform: translateY(-2px);
 }
 
 .product-card img {
     max-width: 100%;
     height: auto;
     margin-bottom: 10px;
+    border-radius: 3px;
 }
 
 .product-card h4 {
     margin-bottom: 5px;
+    font-size: 16px;
+    color: #333;
+    min-height: 40px;
 }
 
 .product-card .price {
-    font-size: 18px;
-    color: #333;
+    font-size: 20px;
+    color: #2e8b57;
     font-weight: bold;
+    margin-bottom: 5px;
 }
 
 .product-card .btn-add-cart {
     margin-top: 10px;
+    -webkit-transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease;
+}
+
+.product-card .btn-add-cart:hover {
+    background-color: #286090;
 }
 
 /* Cart Sidebar */
 .cart-sidebar {
     background: #fff;
     border: 1px solid #ddd;
-    padding: 15px;
+    border-radius: 4px;
+    padding: 20px;
     position: sticky;
     top: 80px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 }
 
 .cart-sidebar h3 {
     margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #337ab7;
+    color: #337ab7;
 }
 
 .empty-cart-msg {
     color: #999;
     text-align: center;
-    padding: 20px 0;
+    padding: 30px 0;
+    font-style: italic;
 }
 
 .cart-footer {
     padding-top: 5px;
 }
 
-#cart-count {
-    background-color: #d9534f;
+.cart-footer h4 {
+    font-weight: bold;
+    color: #333;
+}
+
+#btn-checkout {
+    margin-top: 10px;
+    font-size: 16px;
+    padding: 10px;
+}
+
+#btn-clear-cart {
+    margin-top: 5px;
+    font-size: 12px;
 }
 
 /* Cart Items */
 .cart-item {
-    padding: 8px 0;
+    padding: 10px 0;
     border-bottom: 1px solid #eee;
 }
 
@@ -80,15 +144,25 @@ body {
     margin-bottom: 5px;
 }
 
+.cart-item-header strong {
+    font-size: 14px;
+}
+
 .cart-item-details {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
     display: flex;
+    -webkit-justify-content: space-between;
     justify-content: space-between;
+    -webkit-align-items: center;
     align-items: center;
     margin-bottom: 5px;
 }
 
 .item-price {
     color: #555;
+    font-size: 13px;
 }
 
 .qty-controls {
@@ -100,6 +174,7 @@ body {
     height: 26px;
     padding: 2px 0;
     text-align: center;
+    font-weight: bold;
 }
 
 .qty-display {
@@ -107,6 +182,7 @@ body {
     width: 30px;
     text-align: center;
     font-weight: bold;
+    font-size: 14px;
 }
 
 .cart-item-subtotal {
@@ -120,4 +196,57 @@ body {
     padding: 20px 0;
     margin-top: 40px;
     border-top: 1px solid #e5e5e5;
+    background-color: #fafafa;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .cart-sidebar {
+        position: static;
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 767px) {
+    body {
+        padding-top: 60px;
+    }
+
+    .product-card {
+        margin-bottom: 15px;
+    }
+
+    .product-card h4 {
+        min-height: auto;
+    }
+
+    .cart-sidebar {
+        margin-top: 20px;
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card img {
+        max-width: 80%;
+    }
+
+    .product-card .price {
+        font-size: 18px;
+    }
+
+    .qty-controls .btn {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .qty-display {
+        width: 36px;
+        font-size: 16px;
+    }
 }
