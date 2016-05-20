@@ -4,6 +4,28 @@ $(document).ready(function() {
     // cart array to hold items
     var cart = [];
 
+    // Load cart from localStorage if available
+    function loadCart() {
+        try {
+            var savedCart = localStorage.getItem('shoppingCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        } catch (e) {
+            console.log('Could not load cart from localStorage');
+            cart = [];
+        }
+    }
+
+    // Save cart to localStorage
+    function saveCart() {
+        try {
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+        } catch (e) {
+            console.log('Could not save cart to localStorage');
+        }
+    }
+
     // Add to cart click handler
     $('.btn-add-cart').on('click', function() {
         var $btn = $(this);
@@ -37,6 +59,7 @@ $(document).ready(function() {
                 .removeClass('btn-success').addClass('btn-primary');
         }, 800);
 
+        saveCart();
         renderCart();
     });
 
@@ -104,6 +127,7 @@ $(document).ready(function() {
         var index = findItemIndex(id);
         if (index !== -1) {
             cart[index].qty += 1;
+            saveCart();
             renderCart();
         }
     });
@@ -117,6 +141,7 @@ $(document).ready(function() {
             if (cart[index].qty <= 0) {
                 cart.splice(index, 1);
             }
+            saveCart();
             renderCart();
         }
     });
@@ -128,12 +153,14 @@ $(document).ready(function() {
         if (index !== -1) {
             cart.splice(index, 1);
         }
+        saveCart();
         renderCart();
     });
 
     // Clear cart
-    $('#cart-items').on('click', '#btn-clear-cart', function() {
+    $('#btn-clear-cart').on('click', function() {
         cart = [];
+        saveCart();
         renderCart();
     });
 
@@ -145,7 +172,12 @@ $(document).ready(function() {
         }
         alert('Thank you for your order! Total: $' + $('#cart-total').text());
         cart = [];
+        saveCart();
         renderCart();
     });
+
+    // Initialize - load saved cart and render
+    loadCart();
+    renderCart();
 
 });
