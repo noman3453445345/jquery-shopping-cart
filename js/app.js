@@ -80,7 +80,9 @@ $(document).ready(function() {
 
         for (var i = 0; i < cart.length; i++) {
             var item = cart[i];
-            var subtotal = item.price * item.qty;
+            // fix: use Math.round to avoid floating point precision issues
+            // e.g. 34.95 * 3 was showing as 104.85000000000001
+            var subtotal = Math.round(item.price * item.qty * 100) / 100;
             total += subtotal;
             itemCount += item.qty;
 
@@ -106,7 +108,7 @@ $(document).ready(function() {
             $cartItems.append(itemHtml);
         }
 
-        $('#cart-total').text(total.toFixed(2));
+        $('#cart-total').text((Math.round(total * 100) / 100).toFixed(2));
         $('#cart-count').text(itemCount);
         $('.cart-footer').show();
     }
